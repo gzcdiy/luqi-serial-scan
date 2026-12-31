@@ -1,0 +1,4 @@
+*.log
+scan_log.txt
+*.res
+*.o
