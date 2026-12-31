@@ -60,6 +60,14 @@ i686-w64-mingw32-gcc -O2 -s -DUNICODE -D_UNICODE -municode -mwindows \
 
 生成 exe 约 85KB。
 
+## 捐助支持
+
+如果您觉得本项目对您有帮助，欢迎通过支付宝（Alipay 全球收款码）随意捐助，用于本项目的持续维护。国内外朋友都可以扫码，境外朋友用支持收款码的汇款机构 App 扫码即可自动填充收款人信息。
+
+<img src="docs/assets/alipay-donate.png" width="220" alt="Alipay donate QR code">
+
+If this project helps you, donations via Alipay (global collection QR above) are warmly welcome. International supporters can scan it with a supported remittance app to auto-fill the recipient information.
+
 ## 联系与公司信息
 
 - 公司：张家口陆祺智控工程技术有限责任公司（LuQi Smart Control）
