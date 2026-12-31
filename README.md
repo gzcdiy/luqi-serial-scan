@@ -60,6 +60,13 @@ i686-w64-mingw32-gcc -O2 -s -DUNICODE -D_UNICODE -municode -mwindows \
 
 生成 exe 约 85KB。
 
+## 联系与公司信息
+
+- 公司：张家口陆祺智控工程技术有限责任公司（LuQi Smart Control）
+- 地址：河北省张家口市涿鹿县
+- 电话：0313-6731626
+- QQ：21177958
+
 ## License
 
 MIT，见 [LICENSE](LICENSE)。
