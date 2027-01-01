@@ -976,9 +976,9 @@ static void start_job(int mode)
     if (g_running) return;
     if (g_manualOpen) { MessageBoxW(g_hMain, L"请先点「关闭串口」退出手动模式，再开始扫描。", L"提示", MB_OK | MB_ICONINFORMATION); return; }
     if (!get_selected_port(port, 16)) { MessageBoxW(g_hMain, L"没有可用串口，请插好设备后点「刷新」。", L"提示", MB_OK | MB_ICONINFORMATION); return; }
-    slave = parse_int_edit(g_hSlave, 1, 1, 247);
-    addrFrom = parse_int_edit(g_hAddrFrom, 1, 1, 247);
-    addrTo = parse_int_edit(g_hAddrTo, 8, 1, 247);
+    slave = parse_int_edit(g_hSlave, 1, 0, 255);
+    addrFrom = parse_int_edit(g_hAddrFrom, 0, 0, 255);
+    addrTo = parse_int_edit(g_hAddrTo, 255, 0, 255);
     n = (int)SendMessageW(g_hFunc, CB_GETCURSEL, 0, 0);
     func = (n == 1) ? 4 : (n == 2) ? 1 : (n == 3) ? 2 : 3;
     get_text_trim(g_hFmt, fmtTxt, 32);
@@ -1030,6 +1030,18 @@ static void start_job(int mode)
             j->baudCount = cnt;
         }
         if (j->baudCount <= 0) { free(j); MessageBoxW(g_hMain, L"波特率范围内没有可用的波特率。", L"提示", MB_OK | MB_ICONINFORMATION); return; }
+        {
+            int addrCount = addrTo - addrFrom + 1;
+            if (addrCount > 32)
+            {
+                int probes = FULLFMT_N * j->baudCount * addrCount;
+                int secs = probes * 250 / 1000;
+                wchar_t qmsg[320];
+                wsprintfW(qmsg, L"地址范围 %d~%d 共 %d 个地址：\n帧格式 3 种 × 波特率 %d 档 × 地址 %d 个 = %d 次探测，\n预计约 %d 秒（约 %d 分钟）。\n\n继续全面扫描吗？",
+                          addrFrom, addrTo, addrCount, j->baudCount, addrCount, probes, secs, (secs + 59) / 60);
+                if (MessageBoxW(g_hMain, qmsg, L"确认", MB_YESNO | MB_ICONQUESTION) != IDYES) { free(j); return; }
+            }
+        }
     }
 
     /* 预检端口可打开 */
@@ -1236,9 +1248,9 @@ static void create_ui(void)
     mk(L"STATIC", L"从站地址（扫描波特率用）:", 0, 12, 50, 165, 20, -1);
     g_hSlave = mkedit(L"1", ES_NUMBER | ES_AUTOHSCROLL, 182, 46, 46, 24, IDC_SLAVE);
     mk(L"STATIC", L"地址范围:", 0, 246, 50, 60, 20, -1);
-    g_hAddrFrom = mkedit(L"1", ES_NUMBER | ES_AUTOHSCROLL, 322, 46, 46, 24, IDC_ADDRFROM);
+    g_hAddrFrom = mkedit(L"0", ES_NUMBER | ES_AUTOHSCROLL, 322, 46, 46, 24, IDC_ADDRFROM);
     mk(L"STATIC", L"~", 0, 378, 50, 10, 20, -1);
-    g_hAddrTo = mkedit(L"8", ES_NUMBER | ES_AUTOHSCROLL, 396, 46, 46, 24, IDC_ADDRTO);
+    g_hAddrTo = mkedit(L"255", ES_NUMBER | ES_AUTOHSCROLL, 396, 46, 46, 24, IDC_ADDRTO);
     mk(L"STATIC", L"波特率范围:", 0, 462, 50, 72, 20, -1);
     g_hBaudFrom = mkcombo(540, 46, 76, 200, CBS_DROPDOWN, IDC_BAUDFROM);
     mk(L"STATIC", L"~", 0, 622, 50, 10, 20, -1);
